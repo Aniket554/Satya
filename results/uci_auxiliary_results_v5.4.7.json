@@ -1,0 +1,58 @@
+{
+  "detector_version": "5.4.7",
+  "source": "UCI SMS Spam Collection",
+  "source_citation": "Almeida & Gómez Hidalgo, UCI ML Repository dataset 228, DOI 10.24432/C5CC84",
+  "license": "CC BY 4.0 as listed in the UCI repository",
+  "warning": "Dataset labels spam/ham do not isolate social-engineering scams. These are off-domain exploratory rates, not SATYA scam recall or the independent multilingual evaluation.",
+  "overlap_with_satya_development": 0,
+  "raw": {
+    "set": "raw_all_rows",
+    "n": 5574,
+    "spam": {
+      "n": 747,
+      "flagged": 49,
+      "rate": 0.06559571619812583,
+      "ci95": [
+        0.04997090273690302,
+        0.08566553239102795
+      ]
+    },
+    "ham": {
+      "n": 4827,
+      "flagged": 17,
+      "rate": 0.0035218562253987984,
+      "ci95": [
+        0.0022000976218957704,
+        0.0056332082614092855
+      ]
+    }
+  },
+  "normalized_deduplicated": {
+    "set": "normalized_exact_deduplicated",
+    "n": 5159,
+    "spam": {
+      "n": 642,
+      "flagged": 37,
+      "rate": 0.05763239875389408,
+      "ci95": [
+        0.04209868716092975,
+        0.07842850687029976
+      ]
+    },
+    "ham": {
+      "n": 4517,
+      "flagged": 15,
+      "rate": 0.003320788133717069,
+      "ci95": [
+        0.0020135230154388287,
+        0.005472131840841401
+      ]
+    }
+  },
+  "duplicates": {
+    "raw_exact_duplicate_rows": 403,
+    "normalized_duplicate_groups": 290,
+    "normalized_duplicate_rows_removed": 415,
+    "conflicting_label_duplicate_groups": 0
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "_comment": "Pin the exact Hugging Face commit hash of each model BEFORE freezing. Find it with: python -c \"from huggingface_hub import model_info; print(model_info('MODEL_NAME').sha)\". final_eval.py (real run) refuses unpinned models; the hash is recorded in the report.",
+ "mbert": null,
+ "xlmr": null,
+ "muril": null
+}

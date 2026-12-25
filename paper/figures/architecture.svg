@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="Arial,Helvetica,sans-serif" font-size="15">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#223"/></marker></defs>
+<style>.b{fill:#eef2ff;stroke:#2447b8;stroke-width:1.5}.d{fill:#fff7e0;stroke:#8a5a00;stroke-width:1.5}.o{fill:#e8f6ee;stroke:#1c6b45;stroke-width:1.5}text{fill:#14233b}.s{font-size:12.5px;fill:#53627a}.t{font-weight:bold}line,path.l{stroke:#223;stroke-width:1.6;fill:none}</style>
+<rect class="b" x="170" y="10" width="420" height="58" rx="6"/><text class="t" x="380" y="35" text-anchor="middle">Message input</text><text class="s" x="380" y="55" text-anchor="middle">English · Hindi · Nepali · Romanised Nepali · Hinglish</text>
+<line x1="380" y1="68" x2="380" y2="96" marker-end="url(#a)"/>
+<rect class="b" x="170" y="98" width="420" height="62" rx="6"/><text class="t" x="380" y="124" text-anchor="middle">Text clean-up (length-preserving)</text><text class="s" x="380" y="145" text-anchor="middle">leetspeak · look-alike letters · zero-width · accents · split letters</text>
+<line x1="380" y1="160" x2="380" y2="188" marker-end="url(#a)"/>
+<text class="s" x="392" y="180">original and cleaned text</text>
+<rect class="b" x="40" y="190" width="330" height="76" rx="6"/><text class="t" x="205" y="218" text-anchor="middle">Rule engine</text><text class="s" x="205" y="240" text-anchor="middle">14 weighted tactics · negation handling</text><text class="s" x="205" y="257" text-anchor="middle">evidence spans</text>
+<rect class="d" x="400" y="190" width="320" height="76" rx="6"/><text class="t" x="560" y="218" text-anchor="middle">Naive Bayes (second opinion)</text><text class="s" x="560" y="240" text-anchor="middle">character 3-5-grams · 60 training messages</text><text class="s" x="560" y="257" text-anchor="middle">experimental; never lowers the verdict</text>
+<path class="l" d="M205 266 L205 296 L380 296 L380 318" marker-end="url(#a)"/><path class="l" d="M560 266 L560 296 L380 296" stroke-dasharray="5 4"/>
+<rect class="o" x="120" y="320" width="520" height="76" rx="6"/><text class="t" x="380" y="348" text-anchor="middle">Rules-led decision and explanation</text><text class="s" x="380" y="370" text-anchor="middle">risk level (low / caution 3+ / high 6+) · highlighted evidence</text><text class="s" x="380" y="387" text-anchor="middle">reason per tactic · suggested action</text>
+<text class="s" x="380" y="430" text-anchor="middle">Solid box = implemented. Dashed arrow = second opinion shown separately.</text>
+<text class="s" x="380" y="450" text-anchor="middle">Not part of the system: transformer branch and evidence-aware fusion (future work).</text>
+</svg>

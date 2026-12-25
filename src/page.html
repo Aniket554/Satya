@@ -1,0 +1,122 @@
+<title>Satya message check</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Satya: pine-ink and mist neutrals, a marigold marker for the words that raised a flag, sindoor red for danger. System fonts only (the page works offline). */
+:root{--bg:#E8EFEC;--slip:#FBFCFB;--ink:#10231F;--muted:#48605A;--line:#BFD0CB;--accent:#0F5C55;--on:#FFFFFF;--flame:#F2A900;--marker:rgba(242,169,0,.5);--high:#B3261E;--caution:#8A5A00;--low:#1B6B4A;
+--serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,'Noto Serif Devanagari','Mangal',serif;
+--sans:'Noto Sans Devanagari','Nirmala UI','Mangal',system-ui,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1A18;--slip:#122624;--ink:#E4EFEC;--muted:#9DB3AE;--line:#2C4A45;--accent:#6FD3C6;--on:#0B1A18;--marker:rgba(242,169,0,.38);--high:#FF9B93;--caution:#F2C265;--low:#7FD6A8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1A18;--slip:#122624;--ink:#E4EFEC;--muted:#9DB3AE;--line:#2C4A45;--accent:#6FD3C6;--on:#0B1A18;--marker:rgba(242,169,0,.38);--high:#FF9B93;--caution:#F2C265;--low:#7FD6A8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
+.wrap{max-width:1060px;margin:auto;padding:26px 20px 56px}
+p{margin:6px 0}.muted{color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brand svg{width:34px;height:34px;flex:none}
+.word{font:700 1.5rem/1 var(--serif);letter-spacing:.01em}.ver{font-size:.85rem;margin-left:auto}
+h1{font:700 clamp(2rem,5.4vw,3.3rem)/1.08 var(--serif);letter-spacing:-.015em;margin:28px 0 10px;max-width:16em}
+.lede{font-size:1.1rem;max-width:34em;margin:0}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;margin-top:30px;align-items:start}
+section{min-width:0;display:flex;flex-direction:column;gap:12px}
+label{font-weight:600}
+textarea{width:100%;min-height:230px;padding:16px 18px;font:inherit;line-height:1.55;color:inherit;background:var(--slip);border:2px solid var(--line);border-radius:22px 22px 22px 4px;resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;padding:8px 16px;background:var(--slip);color:var(--accent);border:2px solid var(--accent);border-radius:999px;cursor:pointer}
+button:hover{background:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#samples button{font-weight:500;font-size:.92rem;padding:5px 13px;border-width:1px;border-color:var(--line);color:var(--ink)}#samples button:hover{border-color:var(--accent);color:var(--on)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}#count{font-size:.85rem}
+.notice,.langs{font-size:.88rem}
+/* verdict: a banded strip with a shape icon, so colour is never the only signal */
+#verdict{--c:var(--accent);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;padding:16px 18px;border-left:9px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 10%,var(--slip))}
+#verdict.high{--c:var(--high)}#verdict.caution{--c:var(--caution)}#verdict.low{--c:var(--low)}
+#verdict::before{content:"";width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--slip);display:grid;place-items:center;font:800 1.5rem/1 var(--sans)}
+#verdict.high::before{content:"!"}#verdict.caution::before{content:"?"}#verdict.low::before{content:"\2713"}
+#verdict h2{font:700 1.6rem/1.2 var(--serif);color:var(--c);margin:0}#verdict p{margin:2px 0 0}
+.score{grid-column:1/-1;font-size:.85rem;color:var(--muted)}
+/* the message, marked like with a marker pen */
+#marked{background:var(--slip);border:1px solid var(--line);border-radius:6px;padding:14px 18px 16px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.95}
+#marked::before{content:"The words that raised a flag";display:block;white-space:normal;font:600 .85rem/1.4 var(--sans);color:var(--muted);margin-bottom:6px}
+mark{background:linear-gradient(transparent 10%,var(--marker) 10% 92%,transparent 92%);color:inherit;padding:0 .18em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#summary{font-size:1.02rem}
+#whyhead{font:700 1.3rem/1.3 var(--serif);margin:10px 0 0}
+ul{padding:0;margin:0;list-style:none}
+#reasons{display:flex;flex-direction:column}
+#reasons li.card{display:grid;grid-template-columns:18px 1fr;column-gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+#reasons li.card:first-child{border-top:2px solid var(--ink)}
+#reasons li.card::before{content:"";width:16px;height:16px;margin-top:6px;border-radius:3px;background:var(--marker);border:1px solid var(--flame)}
+#reasons li.card>*{grid-column:2}.card h3{margin:0 0 2px;font:700 1.08rem/1.35 var(--serif)}.card p{margin:3px 0}
+details{background:var(--slip);border:1px solid var(--line);border-radius:6px;padding:8px 14px}summary{cursor:pointer;font-weight:600}
+.help{margin-top:38px;padding:20px 24px 22px;background:var(--slip);border-top:4px solid var(--flame);border-radius:0 0 6px 6px}
+.help h2{font:700 1.35rem/1.3 var(--serif);margin:0 0 6px}.help p{max-width:48em}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:26px}textarea{min-height:170px}.ver{margin-left:0;width:100%}}
+</style>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 22h30c0 8-6.5 13-15 13S5 30 5 22z" fill="var(--accent)"/><path d="M20 4c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="var(--flame)"/><path d="M20 12c2 2.6 3 4.2 3 5.8a3 3 0 0 1-6 0c0-1.600 1-3.200 3-5.800z" fill="var(--slip)" opacity=".85"/></svg><span class="word">Satya <span lang="hi">सत्य</span></span><span class="ver muted">Version __SATYA_VERSION__</span></div>
+<h1>Got a message that feels off?</h1>
+<p class="lede">Paste it below. Satya shows which pressure tactics it uses and marks the exact words. It runs in your browser, so nothing is sent anywhere.</p>
+</header>
+<main>
+<section>
+<label for="msg">Paste the message</label><textarea id="msg" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+<div class="tools"><div class="row"><button type="button" id="paste">Paste</button><button type="button" id="clear">Clear</button></div><span id="count" class="muted" aria-live="off"></span></div>
+<p class="muted langs">Reads English, Hindi, Nepali, Romanised Nepali and Hinglish. The language shown is a guess.</p>
+<p class="muted notice">Try a sample. These are made-up messages, not real ones.</p>
+<div class="row" id="samples" aria-label="Example messages"></div>
+</section>
+<section aria-live="polite">
+<div id="verdict"></div><p id="lang" class="muted"></p><p id="marked"></p><p id="summary"></p><h2 id="whyhead">Why Satya flagged this</h2><ul id="reasons"></ul><details id="modelbox"><summary>Experimental second opinion (trained model)</summary><p id="second" class="muted"></p></details>
+</section>
+</main>
+<footer class="help">
+<h2>Already paid or shared a code?</h2>
+<p>If you lost money in India, call 1930 or report at cybercrime.gov.in. In Nepal, tell your bank at once and report to the Nepal Police Cyber Bureau. Its Integrated Anti-Cyber Scam Response Centre takes reports through the Nepal Police App and the Nagarik App.</p>
+<p class="muted">Satya matches known wording, so it can miss scams and flag honest messages. Language detection is a guess; Hindi and Nepali share a script.</p>
+</footer>
+</div>
+<script>
+/*ENGINE*/
+/*CLASSIFIER*/
+/*HYBRID*/
+const classify = train(parseTsv(/*TRAIN*/''));
+const SAMPLES = {
+ 'Power cut': 'Dear customer, your electricity will be disconnected tonight. Call the electricity officer immediately and pay Rs 10 verification fee.',
+ 'डिजिटल गिरफ्तारी': 'मैं पुलिस से बोल रहा हूँ। आपको गिरफ्तार किया जाएगा। किसी को मत बताना और तुरंत ₹50,000 जमा करें।',
+ 'Bank warning': 'Your OTP for login is 482913. Never share your OTP with anyone.',
+ 'नेपाली': 'तपाईंको खाता आजै बन्द हुनेछ। तुरुन्त केवाईसी अपडेट गर्नुहोस् र रकम पठाउनुहोस्। कसैलाई नभन्नुहोस्।',
+ 'Romanised Nepali': 'Tapai ko khata band hunchha. Ahile nai paisa pathaunus, kasailai nabhannus.',
+ 'Account locked': 'Your connectIPS account has been suspended for security reasons. Complete the self-verify process at the link to regain access.',
+ 'Job offer': 'You have been selected for a part-time online job. Earn 3000 rupees daily. Reply 1 to join now.',
+ 'Hinglish': 'Aapka KYC pending hai, aaj hi update karo warna SIM band ho jayegi. Is number par call karo.',
+ 'Friend': 'Are we still meeting at 6? I will bring the notes.'
+};
+const VERDICT = { high:['Likely a scam','Do not pay, click or share anything.'], caution:['Be careful','Check with the sender another way.'], low:['No strong warning signs found','This is not a guarantee: Satya only knows the wording it has rules for.'] };
+const $ = id => document.getElementById(id);
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+const LANG = { en: 'English', hi: 'Hindi', ne: 'Nepali', hinglish: 'Hinglish (Hindi in English letters)', 'ne-roman': 'Nepali in English letters', mixed: 'Mixed languages', devanagari: 'Hindi or Nepali (Devanagari)', unknown: 'Language not recognised' };
+function render() {
+  const r = analyse($('msg').value), empty = !r.text.trim();
+  const a = assess(r, classify(r.text)), ex = explain(r);
+  $('whyhead').hidden = empty || !ex.items.length;
+  $('verdict').hidden = $('marked').hidden = $('lang').hidden = $('summary').hidden = $('modelbox').hidden = empty;
+  $('lang').textContent = 'Language guess (heuristic): ' + (LANG[r.language] || r.language);
+  $('count').textContent = $('msg').value.length + ' characters';
+  $('verdict').className = a.level;
+  const head = el('div',''); head.append(el('h2', VERDICT[a.level][0]), el('p', VERDICT[a.level][1]));
+  const sc = el('div', 'Score ' + r.score + ' (3 = caution, 6 = high)'); sc.className = 'score'; $('verdict').replaceChildren(head, sc);
+  $('summary').textContent = ex.summary + (r.disguised ? ' Some wording was disguised (for example 0 for o, or letters spread apart); Satya read it as the plain word.' : '');
+  $('second').textContent = a.note || ('Trained on only 60 messages and not a calibrated probability: ' + (a.model.leans === 'scam' ? 'leans scam' : a.model.leans === 'not scam' ? 'leans not scam' : 'unsure') + '. It does not change the verdict above.');
+  const spans = r.findings.flatMap(f => f.spans).sort((x, y) => x.start - y.start), merged = [];
+  for (const s of spans) { const last = merged[merged.length-1];
+    if (last && s.start <= last.end) last.end = Math.max(last.end, s.end); else merged.push({...s}); }
+  const out = []; let at = 0;
+  for (const s of merged) { out.push(r.text.slice(at, s.start), el('mark', r.text.slice(s.start, s.end))); at = s.end; }
+  out.push(r.text.slice(at)); $('marked').replaceChildren(...out);
+  $('reasons').replaceChildren(...(empty ? [] : ex.items).map(f => { const li = el('li',''); li.className = 'card'; li.append(el('h3', f.label), el('p', 'Why: it ' + f.why + (f.evidence.length ? ' ("' + f.evidence.slice(0, 3).join('", "') + '")' : '') + '.'), el('p', f.advice)); return li; }));
+}
+for (const [name, text] of Object.entries(SAMPLES)) { const b = el('button', name); b.type = 'button'; b.onclick = () => { $('msg').value = text; render(); if (innerWidth <= 760) $('verdict').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }; $('samples').append(b); }
+$('clear').onclick = () => { $('msg').value = ''; render(); $('msg').focus(); };
+$('paste').onclick = async () => { try { $('msg').value = await navigator.clipboard.readText(); render(); } catch (e) { $('msg').focus(); } };   // may be blocked: then paste by hand
+$('msg').oninput = render; $('msg').value = SAMPLES['Power cut']; render();
+</script>

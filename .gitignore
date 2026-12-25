@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+node_modules/
+# never commit answer keys, private files or raw message data
+*KEY*
+*key*.csv
+*PRIVATE*
+*ANSWER*
+validation/pilot/
+validation/data/*.csv
+validation/auxiliary/uci/SMSSpamCollection
+validation/auxiliary/**/*.csv
+results/**/*predictions*.csv

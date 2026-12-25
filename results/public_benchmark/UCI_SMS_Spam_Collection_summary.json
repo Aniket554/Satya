@@ -1,0 +1,159 @@
+{
+  "dataset_name": "UCI_SMS_Spam_Collection",
+  "input_file": "/tmp/claude-0/-home-claude/68edb062-dbaf-521c-8d9f-e01bf3680421/scratchpad/satya/satya/validation/auxiliary/uci/SMSSpamCollection",
+  "input_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "satya_engine_sha256": "e14acca578f54a50ead7d074b83e14c81374fc615dd2e03a6c3ba418aa740af6",
+  "n_included": 5574,
+  "excluded_counts": {},
+  "positive_labels": [
+    "spam"
+  ],
+  "negative_labels": [
+    "ham"
+  ],
+  "unmapped_labels_excluded": true,
+  "threshold_score_gte": 3,
+  "prediction_rule": "predicted_positive = SATYA score >= threshold",
+  "overall": {
+    "tp": 49,
+    "fn": 698,
+    "fp": 17,
+    "tn": 4810,
+    "n": 5574,
+    "positive_n": 747,
+    "negative_n": 4827,
+    "precision": 0.7424242424242424,
+    "precision_wilson95": [
+      0.6256690145359197,
+      0.8325115638817572
+    ],
+    "recall": 0.06559571619812583,
+    "recall_wilson95": [
+      0.04997090273690302,
+      0.08566553239102795
+    ],
+    "f1": 0.12054120541205411,
+    "specificity": 0.9964781437746012,
+    "fpr": 0.0035218562253987984,
+    "fpr_wilson95": [
+      0.0022000976218957704,
+      0.0056332082614092855
+    ],
+    "accuracy": 0.8717258701112307
+  },
+  "by_language": {
+    "en": {
+      "tp": 48,
+      "fn": 684,
+      "fp": 17,
+      "tn": 4165,
+      "n": 4914,
+      "positive_n": 732,
+      "negative_n": 4182,
+      "precision": 0.7384615384615385,
+      "precision_wilson95": [
+        0.6204919730397745,
+        0.8298180658677862
+      ],
+      "recall": 0.06557377049180328,
+      "recall_wilson95": [
+        0.049813284135964433,
+        0.08587009932099156
+      ],
+      "f1": 0.1204516938519448,
+      "specificity": 0.9959349593495935,
+      "fpr": 0.0040650406504065045,
+      "fpr_wilson95": [
+        0.0025396236439388107,
+        0.006500723247592879
+      ],
+      "accuracy": 0.8573463573463573
+    },
+    "hinglish": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "n": 1,
+      "positive_n": 0,
+      "negative_n": 1,
+      "precision": null,
+      "precision_wilson95": [
+        null,
+        null
+      ],
+      "recall": null,
+      "recall_wilson95": [
+        null,
+        null
+      ],
+      "f1": null,
+      "specificity": 1.0,
+      "fpr": 0.0,
+      "fpr_wilson95": [
+        0,
+        0.7934506856227626
+      ],
+      "accuracy": 1.0
+    },
+    "mixed": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 3,
+      "n": 3,
+      "positive_n": 0,
+      "negative_n": 3,
+      "precision": null,
+      "precision_wilson95": [
+        null,
+        null
+      ],
+      "recall": null,
+      "recall_wilson95": [
+        null,
+        null
+      ],
+      "f1": null,
+      "specificity": 1.0,
+      "fpr": 0.0,
+      "fpr_wilson95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "accuracy": 1.0
+    },
+    "unknown": {
+      "tp": 1,
+      "fn": 14,
+      "fp": 0,
+      "tn": 641,
+      "n": 656,
+      "positive_n": 15,
+      "negative_n": 641,
+      "precision": 1.0,
+      "precision_wilson95": [
+        0.20654931437723745,
+        1
+      ],
+      "recall": 0.06666666666666667,
+      "recall_wilson95": [
+        0.011866895493268553,
+        0.2981652987378003
+      ],
+      "f1": 0.125,
+      "specificity": 1.0,
+      "fpr": 0.0,
+      "fpr_wilson95": [
+        0,
+        0.005957214394557545
+      ],
+      "accuracy": 0.9786585365853658
+    }
+  },
+  "group_bootstrap": {
+    "status": "not_available",
+    "reason": "No campaign/source-group column was supplied."
+  },
+  "interpretation_warning": "Dataset-label benchmark only. This does not create independent human labels or validate tactic/evidence explanations. Interpret each source using its own label definitions."
+}

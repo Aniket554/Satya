@@ -1,0 +1,55 @@
+SATYA v5.5.3 — QUICK START (Windows PowerShell or cmd)
+
+0. Fastest way: after step 1, run   python run_all.py   (about 2 minutes). It runs the release check, pilot scoring, deletion test, the UCI benchmark and the sample-size plan, then prints ALL STEPS PASSED.
+
+1. Requirements
+   - Node.js 18 or later
+   - Python 3.10 or later
+   - Python packages for validation/experiments:
+       python -m pip install numpy scipy scikit-learn
+   - Optional transformer baselines:
+       python -m pip install torch transformers huggingface_hub
+     (model revisions must be pinned in experiments/model_revisions.json before freezing)
+
+2. Open the prototype
+   - From this folder, run:  node build.js
+   - Open: dist\index.html
+   - The detector is an offline prototype. It has NOT been independently validated.
+
+3. Run the fast engine checks
+   - node --test test\*.test.js
+   - python -m py_compile validation\tools\*.py validation\tests\test_kit.py
+   - python validation\tools\final_eval.py --dry-run
+     This is a development-data rehearsal, NOT an independent result.
+
+4. Read this before collecting or labelling data
+   - validation\RUNBOOK.md
+   - validation\GUIDELINES.md
+   - docs\DATASET_SCHEMA.md
+   - docs\V1_5_RESEARCH_DESIGN.md
+   - paper\PREREGISTRATION.md
+
+5. Required human work before the sealed evaluation
+   - Confirm institutional ethics requirements and the actual approval/exemption/status.
+   - Collect consented real-received messages or reusable public-verbatim messages; record provenance.
+   - Obtain two independent scam/ok annotations and a third-party adjudication of disagreements.
+   - Complete native-speaker reviews for Nepali and Hindi.
+   - Generate paired blind 14-tactic annotation sheets; annotate scam AND honest messages.
+   - Obtain independent evidence-span annotations and adjudication.
+   - Complete the separate two-reviewer explanation rubric.
+   - Approve the H5a recall margin and H5b false-alarm guardrail; fill every author field in paper\PREREGISTRATION.md.
+
+6. Freeze and evaluate (do NOT do this until all gates in validation\RUNBOOK.md are satisfied)
+   - python validation\tools\release_check.py
+   - python validation\tools\freeze.py
+   - Archive validation\FREEZE.json with an independent timestamp.
+   - Run exactly once: python validation\tools\final_eval.py
+     Add --with-transformers only after pinning model commits and rehearsing the transformer preflight.
+   - Then run score_tactics.py, hypothesis_analysis.py and score_explanation_rubric.py as described in the runbook.
+
+IMPORTANT
+- The v5.5.0 release adds research-validation tooling; it does not change the detector rules.
+- No independent human labels, native-speaker validation, or sealed-test results are included in this release.
+- Do not send *_KEY_DO_NOT_SEND files or answer keys to annotators.
+- Do not edit the detector after the sealed test is opened and continue to call that same test independent.
+- Never invent consent, provenance, ethics approval, labels, model revisions, or experimental results.
